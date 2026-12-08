@@ -1,0 +1,42 @@
+/*
+ * Design tokens - FOUNDATION PLACEHOLDERS ONLY.
+ * Final values are defined in Gate 3 (docs/DESIGN_SYSTEM.md) once brand inputs are supplied.
+ * Brand colours/typefaces are NOT chosen here: --brand-* are neutral stand-ins and are overridable
+ * at runtime from the Site Settings global.
+ */
+@theme {
+  /* brand (placeholder - replace from Site Settings) */
+  --color-brand-primary: oklch(0.45 0.02 260);
+  --color-brand-secondary: oklch(0.65 0.02 260);
+
+  /* semantic */
+  --color-surface: oklch(1 0 0);
+  --color-surface-muted: oklch(0.97 0 0);
+  --color-text: oklch(0.2 0 0);
+  --color-text-muted: oklch(0.45 0 0);
+  --color-border: oklch(0.9 0 0);
+  --color-focus-ring: oklch(0.55 0.15 260);
+
+  /* radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* container widths */
+  --container-content: 72rem;
+  --container-prose: 44rem;
+
+  /* motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

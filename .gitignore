@@ -1,0 +1,51 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# environment & secrets (NEVER commit; only .env.example is tracked)
+.env
+.env.*
+!.env.example
+
+# local media storage (development only)
+/media/
+/tmp-uploads/
+
+# test artefacts
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+
+# Payload generated
+# NOTE: src/payload-types.ts and the importMap ARE committed (generated, but reviewed in PRs).
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# docker
+docker-compose.override.yml
+
+# Claude Code local-only settings
+.claude/settings.local.json
+
+.claude/settings.json

@@ -1,0 +1,40 @@
+{
+  "name": "corporate-platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Corporate website and private management platform (Next.js + Payload CMS + PostgreSQL). Foundation stage: dependencies are intentionally not yet declared; see docs/ARCHITECTURE.md section 6 and the Gate 2 install procedure.",
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "scripts": {
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --project unit",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:watch": "vitest --project unit",
+    "test:e2e": "playwright test --project=chromium",
+    "test:e2e:all": "playwright test",
+    "test:a11y": "playwright test tests/a11y",
+    "lighthouse": "lhci autorun",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "generate:types": "pnpm payload generate:types",
+    "generate:importmap": "pnpm payload generate:importmap",
+    "migrate": "pnpm payload migrate",
+    "migrate:status": "pnpm payload migrate:status",
+    "migrate:create": "pnpm payload migrate:create",
+    "migrate:down": "pnpm payload migrate:down",
+    "db:up": "docker compose up -d postgres mailpit",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "audit:deps": "pnpm audit --prod",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit"
+  }
+}

@@ -1,0 +1,7 @@
+/*
+ * Public-site stylesheet entry. Imported ONLY from src/app/(site)/layout.tsx.
+ * Tailwind is deliberately NOT imported by the Payload admin route group, so Tailwind's preflight
+ * cannot alter the admin UI (docs/ARCHITECTURE.md conflict C4).
+ */
+@import 'tailwindcss';
+@import '../../design/tokens.css';

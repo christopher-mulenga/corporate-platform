@@ -1,0 +1,10 @@
+# Normalise line endings (development happens on Windows 11; CI and containers run Linux).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
+*.ico binary
+*.pdf binary

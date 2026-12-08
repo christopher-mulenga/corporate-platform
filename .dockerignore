@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.github
+.env
+.env.*
+!.env.example
+coverage
+playwright-report
+test-results
+.lighthouseci
+media
+docs
+tests
+*.md
+docker-compose*.yml

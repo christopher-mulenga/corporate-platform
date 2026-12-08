@@ -1,0 +1,41 @@
+# Local development infrastructure ONLY. Not a production definition (see docs/DEPLOYMENT.md).
+# Foundation-stage: NOT yet started or validated with `docker compose config`.
+# The application itself runs on the host (`pnpm dev`) for fast reloads.
+name: corporate-platform
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-app_dev}
+      POSTGRES_TEST_DB: ${POSTGRES_TEST_DB:-app_test}
+    command: ['postgres', '-c', 'config_file=/etc/postgresql/postgresql.conf']
+    ports:
+      # Bound to loopback only: never expose the dev database on the LAN.
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/postgresql.dev.conf:/etc/postgresql/postgresql.conf:ro
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Captures outgoing email locally. UI: http://localhost:8025, SMTP: localhost:1025.
+  mailpit:
+    image: axllent/mailpit:latest # pin to a specific tag in Gate 2 after checking the current release
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:1025:1025'
+      - '127.0.0.1:8025:8025'
+
+volumes:
+  pgdata:
+
+# Local S3-compatible storage is intentionally NOT defined. Development uses local disk; staging and
+# production use S3-compatible storage. Choosing an S3 emulator is an open decision (docs/ARCHITECTURE.md D-OPEN-6).
